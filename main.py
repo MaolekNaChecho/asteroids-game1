@@ -15,6 +15,13 @@ def main():
     dt = 0
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
+    updatable = []
+    drawable = []
+
+    Player.containers = (updatable, drawable)
+
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     while True:
       for event in pygame.event.get():
           if event.type == pygame.QUIT:
@@ -26,6 +33,16 @@ def main():
 
       screen.fill("black")
       
+      for obj in updatable:
+          obj.update(dt)
+
+      for obj in drawable:
+          obj.draw(screen)
+
+      pygame.display.flip()
+      dt = clock.tick(60) / 1000
+
+
       player.update(dt)
 
       player.draw(screen)
