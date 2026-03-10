@@ -13,10 +13,9 @@ def main():
 
     clock = pygame.time.Clock()
     dt = 0
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    updatable = []
-    drawable = []
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
 
@@ -28,9 +27,6 @@ def main():
              pygame.quit()
              return
 
-
-      log_state()
-
       screen.fill("black")
       
       for obj in updatable:
@@ -39,23 +35,14 @@ def main():
       for obj in drawable:
           obj.draw(screen)
 
-      pygame.display.flip()
-      dt = clock.tick(60) / 1000
-
-
-      player.update(dt)
-
-      player.draw(screen)
+      log_state()
 
       pygame.display.flip()
-      
       dt = clock.tick(60) / 1000
-      
 
     print("Starting Asteroids with pygame version: 2.6.1")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-
 
 
 if __name__ == "__main__":

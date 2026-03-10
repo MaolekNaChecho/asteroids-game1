@@ -3,11 +3,16 @@ from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_SPEED, PLAYER_TURN_SPEED
 from circleshape import CircleShape
 
 
-class Player(CircleShape):
+class Player(CircleShape, pygame.sprite.Sprite):
+      containers = ()
       def __init__(self, x, y):
+          pygame.sprite.Sprite.__init__(self)
           super().__init__(x, y, PLAYER_RADIUS)
           self.rotation = 0
-      
+          
+          for group in Player.containers:
+              group.add(self)
+
       def rotate(self, dt):
           self.rotation += PLAYER_TURN_SPEED * dt
 
